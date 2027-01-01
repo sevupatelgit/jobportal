@@ -188,13 +188,23 @@ function ManageApplications() {
                     <td>{application.job || "N/A"}</td>
                     <td>
                       {application.resumeData ? (
-                        <a
-                          className="application-resume-link"
-                          href={application.resumeData}
-                          download={application.resumeName || "resume"}
-                        >
-                          {application.resumeName || "Download"}
-                        </a>
+                        <div className="application-resume-actions">
+                          <a
+                            className="application-resume-link"
+                            href={application.resumeData}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            View
+                          </a>
+                          <a
+                            className="application-resume-link application-resume-download"
+                            href={application.resumeData}
+                            download={application.resumeName || "resume"}
+                          >
+                            Download
+                          </a>
+                        </div>
                       ) : (
                         "N/A"
                       )}

@@ -215,6 +215,7 @@ function Jobs() {
   const [location, setLocation] = useState("All");
   const [type, setType] = useState("All");
   const [selectedJob, setSelectedJob] = useState(null);
+  const [applicationMode, setApplicationMode] = useState(false);
   const [appliedJobs, setAppliedJobs] = useState(() => {
     const userEmail = window.sessionStorage.getItem("jobconnect-user-email") || "";
     const applications = JSON.parse(window.localStorage.getItem("jobconnect-applications") || "[]");
@@ -237,6 +238,7 @@ function Jobs() {
     if (!pendingJob) return;
 
     setSelectedJob(pendingJob);
+    setApplicationMode(true);
   }, []);
 
   const filteredJobs = jobData.filter((job) => {
@@ -264,6 +266,7 @@ function Jobs() {
     setResume(null);
     setResumeError("");
     setSelectedJob(job);
+    setApplicationMode(true);
   };
 
   const submitApplication = (event) => {
@@ -295,6 +298,7 @@ function Jobs() {
         window.localStorage.setItem("jobconnect-applications", JSON.stringify([...applications, application]));
         setAppliedJobs(currentJobs => [...currentJobs, selectedJob.id]);
         setSelectedJob(null);
+        setApplicationMode(false);
         setResume(null);
         window.alert("Your application and resume were submitted successfully.");
       } catch {
@@ -310,6 +314,78 @@ function Jobs() {
     setLocation("All");
     setType("All");
   };
+
+  if (selectedJob && applicationMode) {
+    return (
+      <div className="application-page">
+        <button className="application-back" onClick={() => { setApplicationMode(false); setSelectedJob(null); }}>
+          <span aria-hidden="true">←</span> Back to jobs
+        </button>
+
+        <div className="application-layout">
+          <section className="application-intro">
+            <span className="application-eyebrow">YOUR NEXT CHAPTER</span>
+            <h1>Apply with<br /><em>confidence.</em></h1>
+            <p>One quick step brings you closer to your next opportunity. Review the role and attach your latest resume.</p>
+            <div className="application-role-card">
+              <div className="application-role-mark">{selectedJob.company?.slice(0, 1) || "J"}</div>
+              <div>
+                <h2>{selectedJob.title}</h2>
+                <p>{selectedJob.company}</p>
+              </div>
+              <span className="application-role-type">{selectedJob.type}</span>
+              <div className="application-role-meta">
+                <span>⌖ {selectedJob.location}</span>
+                <span>{selectedJob.salary}</span>
+                <span>{selectedJob.experience} experience</span>
+              </div>
+            </div>
+            <div className="application-note"><span>✓</span><p><b>Your details stay private.</b><br />Your resume is shared with this employer for hiring purposes.</p></div>
+          </section>
+
+          <section className="application-panel">
+            <div className="application-panel-head">
+              <div className="application-step">STEP 1 OF 1</div>
+              <h2>Send your application</h2>
+              <p>Upload a resume so the hiring team can learn more about you.</p>
+            </div>
+            <form className="application-form" onSubmit={submitApplication}>
+              <label className="resume-dropzone" htmlFor="application-resume">
+                <span className="resume-upload-icon">↑</span>
+                <strong>{resume ? resume.name : "Choose your resume · Required"}</strong>
+                <span>{resume ? "Ready to attach" : "PDF, DOC, or DOCX · up to 2 MB"}</span>
+                <input
+                  id="application-resume"
+                  type="file"
+                  required
+                  accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                  onChange={event => {
+                    const file = event.target.files && event.target.files[0];
+                    setResumeError("");
+                    if (!file) return setResume(null);
+                    if (!/\.(pdf|doc|docx)$/i.test(file.name)) {
+                      setResume(null);
+                      setResumeError("Choose a PDF, DOC, or DOCX resume.");
+                    } else if (file.size > 2 * 1024 * 1024) {
+                      setResume(null);
+                      setResumeError("Resume must be 2 MB or smaller.");
+                    } else {
+                      setResume(file);
+                    }
+                  }}
+                />
+              </label>
+              {resumeError && <p className="application-error" role="alert">{resumeError}</p>}
+              <button className="application-submit" type="submit" disabled={appliedJobs.includes(selectedJob.id)}>
+                {appliedJobs.includes(selectedJob.id) ? "Already applied" : "Submit application"}<span aria-hidden="true">→</span>
+              </button>
+              <p className="application-submit-hint">By submitting, you confirm that the information in your resume is accurate.</p>
+            </form>
+          </section>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="jobs-page">
@@ -428,10 +504,11 @@ function Jobs() {
             <p>{selectedJob.description}</p>
 
             <form className="application-form" onSubmit={submitApplication}>
-              <label htmlFor="application-resume">Attach your resume (PDF, DOC, or DOCX; max 2 MB)</label>
+              <label htmlFor="application-resume">Attach your resume (required · PDF, DOC, or DOCX; max 2 MB)</label>
               <input
                 id="application-resume"
                 type="file"
+                required
                 accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                 onChange={event => {
                   const file = event.target.files && event.target.files[0];

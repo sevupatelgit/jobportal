@@ -262,6 +262,21 @@
   text-decoration: none;
 }
 
+.application-resume-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.application-resume-download {
+  padding: 5px 9px;
+  border: 1px solid rgba(8, 127, 112, 0.2);
+  border-radius: 7px;
+  background: #effaf7;
+  font-size: 11px;
+}
+
 .application-status-select {
   height: 34px;
   padding: 0 28px 0 10px;

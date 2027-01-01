@@ -110,11 +110,11 @@ function AnimatedRoutes() {
         <Route
           path="/admin/applications"
           element={
-            <AdminProtectedRoute>
+            <CompaniesProtectedRoute>
               <AdminLayout>
                 <ManageApplications />
               </AdminLayout>
-            </AdminProtectedRoute>
+            </CompaniesProtectedRoute>
           }
         />
 

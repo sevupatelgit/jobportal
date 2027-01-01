@@ -68,15 +68,15 @@ function AdminLayout({ children }) {
             Manage Jobs
           </NavLink>}
 
-          {adminRole !== "Company Admin" && <NavLink
+          <NavLink
             to="/admin/applications"
             className={({ isActive }) =>
               `sidebar-link${isActive ? " active" : ""}`
             }
           >
             <span>📄</span>
-            Applications
-          </NavLink>}
+            Applications &amp; Resumes
+          </NavLink>
 
           <button className="sidebar-logout" onClick={handleLogout}>
             <span>🚪</span>

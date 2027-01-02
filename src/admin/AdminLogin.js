@@ -42,6 +42,8 @@ function AdminLogin() {
       (email === adminEmail && password === adminPassword) ||
       companyAdminPasswordMatches
     ) {
+      const isSuperAdmin = email === adminEmail && password === adminPassword;
+
       // Store login information in localStorage
       localStorage.setItem(
         "jobconnect-admin-authenticated",
@@ -54,7 +56,7 @@ function AdminLogin() {
       );
       localStorage.setItem(
         "jobconnect-admin-role",
-        email === adminEmail ? "Super Admin" : "Company Admin"
+        isSuperAdmin ? "Super Admin" : "Company Admin"
       );
 
       navigate("/admin/dashboard");

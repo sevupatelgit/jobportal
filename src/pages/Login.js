@@ -31,8 +31,20 @@ function Login() {
       return;
     }
 
+    const registeredUsers = JSON.parse(
+      window.localStorage.getItem("jobconnect-users") || "[]"
+    );
+    const client = registeredUsers.find(
+      (user) =>
+        (user.email || "").toLowerCase() === email.trim().toLowerCase()
+    );
+    const clientName = client && client.name
+      ? client.name
+      : email.trim().split("@")[0];
+
     window.sessionStorage.setItem("jobconnect-user-authenticated", "true");
     window.sessionStorage.setItem("jobconnect-user-email", email.trim());
+    window.sessionStorage.setItem("jobconnect-user-name", clientName);
 
     const pendingJobId = location.state && location.state.pendingJobId;
     if (pendingJobId) {

@@ -5,6 +5,13 @@ import BrandLogo from "./BrandLogo";
 import "./header.css";
 
 function Header() {
+  const isAdminAuthenticated =
+    localStorage.getItem("jobconnect-admin-authenticated") === "true";
+  const clientName =
+    sessionStorage.getItem("jobconnect-user-authenticated") === "true"
+      ? sessionStorage.getItem("jobconnect-user-name")
+      : "";
+
   return (
     <header className="job-header">
 
@@ -19,11 +26,20 @@ function Header() {
       </nav>
 
       <div className="job-header-buttons">
-        <Link to="/login" className="login-btn">
-          Login
+        <Link
+          to="/login"
+          className="login-btn"
+        >
+          Client
+          {clientName && (
+            <span className="client-name">Hi, {clientName}</span>
+          )}
         </Link>
 
-        <Link to="/admin/login" className="login-btn">
+        <Link
+          to={isAdminAuthenticated ? "/admin/dashboard" : "/admin/login"}
+          className="login-btn"
+        >
           Admin
         </Link>
 
